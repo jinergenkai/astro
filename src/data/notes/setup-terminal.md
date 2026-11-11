@@ -1,6 +1,7 @@
 ---
 title: "Terminal Setup Wiki - Dev Lỏ Nhưng Terminal Phải Đẹp"
 pubDatetime: 2026-03-17T09:00:00.000+07:00
+modDatetime: 2026-11-11T09:00:00.000+07:00
 description: "Hướng dẫn biến terminal mặc định thành công cụ đẹp, nhanh, thông minh trong 30 phút. Zsh + Oh My Zsh + Powerlevel10k + fzf + eza + bat."
 tags: [linux, terminal, zsh, shell, productivity]
 lang: "vi"
@@ -860,7 +861,7 @@ Công cụ giao diện text thay thế hoàn toàn GUI cho các tác vụ dev th
 ### Phase 3 — Editor + Multiplexer
 
 - **Neovim + LazyVim** — từ `gedit`/VSCode terminal sang editor trong terminal. Đủ lớn để thành bài riêng: LSP, treesitter, keymap.
-- **tmux** — session/window/pane management. Kết hợp với Powerlevel10k cần config thêm. Topics: prefix key, copy mode, resurrect plugin, tmux + SSH persistent session.
+- **tmux** — ✅ xem bài riêng: [tmux: Nhiều Terminal Trong 1 SSH Session](/notes/setup-terminal-tmux) — phím 1-chạm không cần `Ctrl+b`, theme status bar powerline, session sống sót qua mất mạng.
 
 ### Phase 4 — AI-powered Terminal
 
