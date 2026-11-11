@@ -715,6 +715,7 @@ mkdir -p ~/dotfiles && cd ~/dotfiles && git init
 cp ~/.zshrc .
 cp ~/.p10k.zsh .
 cp -r ~/.zsh .
+[ -f ~/.tmux.conf ] && cp ~/.tmux.conf .   # xem bài tmux: /notes/setup-terminal-tmux
 
 # Tạo install script
 cat > install.sh << 'SCRIPT'
@@ -723,8 +724,10 @@ DIR="$(cd "$(dirname "$0")" && pwd)"
 ln -sf "$DIR/.zshrc" ~/.zshrc
 ln -sf "$DIR/.p10k.zsh" ~/.p10k.zsh
 ln -sf "$DIR/.zsh" ~/.zsh
+[ -f "$DIR/.tmux.conf" ] && ln -sf "$DIR/.tmux.conf" ~/.tmux.conf
+grep -qF "alias tmus=" ~/.zshrc || echo "alias tmus='tmux new -A -s main'" >> ~/.zshrc
 echo "✅ Dotfiles linked!"
-echo "Còn cần cài: zsh, oh-my-zsh, p10k, plugins, fzf, bat, eza"
+echo "Còn cần cài: zsh, oh-my-zsh, p10k, plugins, fzf, bat, eza, tmux"
 SCRIPT
 chmod +x install.sh
 
@@ -735,7 +738,7 @@ git add . && git commit -m "dotfiles"
 ### Restore trên máy mới (one-liner)
 
 ```bash
-sudo apt update && sudo apt install zsh git curl wget unzip bat -y \
+sudo apt update && sudo apt install zsh git curl wget unzip bat tmux -y \
   && sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended \
   && git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k \
   && git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions \
